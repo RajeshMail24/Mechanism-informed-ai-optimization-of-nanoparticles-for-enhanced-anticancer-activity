@@ -1,0 +1,2 @@
+# Mechanism-informed-ai-optimization-of-nanoparticles-for-enhanced-anticancer-activity
+MECHANISM-INFORMED AI PREDICTION AND MULTI-OBJECTIVE OPTIMIZATION OF   NANOPARTICLE SYNTHESIS FOR ENHANCED ANTICANCER ACTIVITY 
