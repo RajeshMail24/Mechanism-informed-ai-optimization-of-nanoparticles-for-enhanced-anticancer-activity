@@ -1,47 +1,4 @@
 # Mechanism-informed-ai-optimization-of-nanoparticles-for-enhanced-anticancer-activity
 MECHANISM-INFORMED AI PREDICTION AND MULTI-OBJECTIVE OPTIMIZATION OF   NANOPARTICLE SYNTHESIS FOR ENHANCED ANTICANCER ACTIVITY 
-Loads the RSM-BBD 30-run dataset (Table 6 of the paper).
+This repository provides the complete, runnable implementation of the MI-GPR–XGBoost–MOBO framework for mechanism-informed AI prediction and multi-objective optimization of ZnO nanoparticle synthesis to enhance anticancer activity against MCF-7 breast cancer cells. The script loads the RSM-BBD experimental dataset, fits RSM quadratic models with full ANOVA and fit statistics, trains a mechanism-informed Gaussian Process Regression that injects domain physics (dose-response, thermal, and pH–precursor nucleation priors) as an explicit mean function, pairs it with XGBoost in an inverse-variance weighted ensemble, and runs a Multi-Objective Bayesian Optimization loop with exploration/exploitation alternation, Pareto selection, and hypervolume-based convergence to identify optimal synthesis conditions (ZnSO₄ precursor concentration, reaction pH, calcination temperature, ZnO NP concentration) that simultaneously minimize MCF-7 cell viability and IC₅₀ while maximizing anticancer inhibition and apoptosis. It benchmarks against GraphTCDR, RNN-CNN, GRNs, RF-LightGBM-SHAP, RSRA-MLP-RF, and RSM baselines, and generates six diagnostic figures covering response distributions, perturbation analysis, error comparison, MOBO convergence, Pareto front, and XGBoost feature importance. Install the dependencies (numpy, pandas, scipy, scikit-learn, xgboost, matplotlib, seaborn), run python main.py, and the pipeline prints all result tables and renders all figures end-to-end. For real wet-lab deployment, replace the simulated experiment function with an actual MTT assay interface; the baseline proxies preserve the comparative intent of the paper since the original multi-omics and graph models require datasets beyond the 30-run design.
 
-┌─────────────────────────────────────────────────────────────────────┐
-│  RSM-BBD Experimental Design (30 runs, Table 6)                     │
-└──────────────────────────────┬──────────────────────────────────────┘
-                               │
-                               ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│  RSM Quadratic Model + ANOVA                                        │
-│  → F-values, p-values, R², Adj R², Pred R², Adeq Precision          │
-└──────────────────────────────┬──────────────────────────────────────┘
-                               │
-                               ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│  MI-GPR (Mechanism-Informed Gaussian Process Regression)            │
-│  μ_mech(x) = domain prior (dose · thermal · nucleation)             │
-│  y(x) = GP(μ_mech(x), k(x,x'))  →  returns mean μ and σ (Eq. 9–10) │
-└──────────────────────────────┬──────────────────────────────────────┘
-                               │
-                               ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│  XGBoost Regression                                                 │
-│  Regularized gradient-boosted trees (Eq. 11)                        │
-└──────────────────────────────┬──────────────────────────────────────┘
-                               │
-                               ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│  Inverse-Variance Weighted Ensemble  (MI-GPR ∥ XGBoost)             │
-└──────────────────────────────┬──────────────────────────────────────┘
-                               │
-                               ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│  MOBO (Multi-Objective Bayesian Optimization)                       │
-│  • Eq. 12 — initialize dataset                                      │
-│  • Eq. 13 — surrogate prediction                                    │
-│  • Eq. 14 — exploration (max uncertainty)                           │
-│  • Eq. 15 — exploitation (best predicted gain)                      │
-│  • Eq. 16 — Pareto selection + dataset update                       │
-│  • Eq. 17 — hypervolume-based convergence                           │
-└──────────────────────────────┬──────────────────────────────────────┘
-                               │
-                               ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│  Optimal Synthesis Conditions (compromise Pareto point)             │
-└─────────────────────────────────────────────────────────────────────┘
